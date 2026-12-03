@@ -1,0 +1,208 @@
+:root {
+  --game-width: 800px;
+  --game-height: 600px;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  color: #f2f2f7;
+  background: #0d0f1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: var(--game-width);
+  height: var(--game-height);
+  border: 1px solid #2a2f4a;
+  background: #151833;
+}
+
+.game-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-canvas {
+  display: block;
+  width: var(--game-width);
+  height: var(--game-height);
+  border: 1px solid #2a2f4a;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: var(--game-width);
+  padding: 8px 12px;
+  background: #1c2040;
+  border: 1px solid #2a2f4a;
+  font-size: 18px;
+}
+
+.hud-item {
+  min-width: 120px;
+}
+
+.hud-lives {
+  display: flex;
+  gap: 4px;
+  color: #ef5350;
+}
+
+.hud-effects {
+  display: flex;
+  flex-direction: column;
+  min-width: 80px;
+  min-height: 36px;
+  font-size: 13px;
+  color: #4fc3f7;
+}
+
+.heart-lost {
+  color: #3a3f5c;
+}
+
+.hud-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* 세 화면 공통 버튼 스타일 */
+.screen button,
+.hud-button,
+.temp-button {
+  color: inherit;
+  background: #2a2f4a;
+  border: 1px solid #4a517a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.screen button:hover:not(:disabled),
+.hud-button:hover,
+.temp-button:hover {
+  background: #3a4070;
+}
+
+.screen button:focus-visible,
+.hud-button:focus-visible,
+.temp-button:focus-visible {
+  outline: 2px solid #4fc3f7;
+  outline-offset: 2px;
+}
+
+/* 큰 버튼: 타이틀/결과 화면, 일시정지 오버레이 */
+.screen button,
+.btn-lg {
+  padding: 8px 24px;
+  font-size: 16px;
+}
+
+/* 작은 버튼: HUD, 개발용 */
+.hud-button,
+.temp-button {
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.hud-button.btn-lg {
+  padding: 8px 24px;
+  font-size: 16px;
+}
+
+.canvas-area {
+  position: relative;
+}
+
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.pause-title,
+.screen h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.pause-title {
+  margin-bottom: 8px;
+}
+
+.screen h1,
+.screen p {
+  margin: 0;
+}
+
+.screen button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sound-toggles,
+.modal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 560px;
+  padding: 24px;
+  background: #1c2040;
+  border: 1px solid #4a517a;
+  border-radius: 8px;
+}
+
+.modal h2 {
+  margin: 0;
+}
+
+.modal-howto ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+  font-size: 14px;
+}
